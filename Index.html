@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Game ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(120deg, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Flower animation */
+.flower {
+    position: absolute;
+    top: -50px;
+    font-size: 30px;
+    animation: fall linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+#game {
+    background: rgba(255, 255, 255, 0.25);
+    padding: 30px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 400px;
+    backdrop-filter: blur(10px);
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    margin: 10px;
+    border: none;
+    border-radius: 25px;
+    background: #ff5f7e;
+    color: white;
+}
+
+#msg {
+    color: red;
+    font-size: 18px;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_0e6a5f1c3c.mp3" type="audio/mpeg">
+</audio>
+
+<div id="game">
+    <h1 id="question">Q1. Do you love Yash? ❤️</h1>
+    <button onclick="yes()">Yes</button>
+    <button onclick="no()">No</button>
+    <p id="msg"></p>
+</div>
+
+<script>
+let step = 1;
+
+// flowers
+for (let i = 0; i < 20; i++) {
+    let flower = document.createElement("div");
+    flower.className = "flower";
+    flower.innerHTML = "🌼";
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = (5 + Math.random() * 5) + "s";
+    document.body.appendChild(flower);
+}
+
+function yes() {
+    if (step === 1) {
+        document.getElementById("question").innerHTML =
+        "Q2. Are you happy with me baby? 🥺❤️";
+        document.getElementById("msg").innerHTML = "";
+        step = 2;
+    } else {
+        document.getElementById("game").innerHTML = `
+        <h1>I LOVE YOU BABY ❤️</h1>
+        <h2>Disha Gupta 🌼</h2>
+        <h3>By Bhoolaram</h3>
+        <h4>To Dear Diary 💌</h4>
+        `;
+    }
+}
+
+function no() {
+    document.getElementById("msg").innerHTML =
+    "No is not the option 😌<br>Click on YES ❤️";
+}
+</script>
+
+</body>
+</html>
